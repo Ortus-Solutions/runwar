@@ -47,6 +47,7 @@ import static runwar.logging.RunwarLogger.MAPPER_LOG;
 public class HostResourceManager implements ResourceManager {
 
     private HashMap<String, ResourceManager> resourceManagers;
+    private final ResourceManager defaultResourceManager;
 
     /**
      * Create an instance.  A default resource manager is required
@@ -54,8 +55,7 @@ public class HostResourceManager implements ResourceManager {
      */
     public HostResourceManager( ResourceManager defaultResourceManager ) {
     	resourceManagers = new HashMap<String, ResourceManager>();
-
-    	addResourceManager( SiteDeployment.DEFAULT, defaultResourceManager );
+    	this.defaultResourceManager = defaultResourceManager;
     }
 
     /**
@@ -104,7 +104,7 @@ public class HostResourceManager implements ResourceManager {
 
         // Checking default again here in case we had a deployment key, but it was bogus
     	if( resourceManager == null ) {
-    		resourceManager = resourceManagers.get( SiteDeployment.DEFAULT );
+    		resourceManager = defaultResourceManager;
     	}
 
         if(resourceManager instanceof MappedResourceManager && ((MappedResourceManager)resourceManager).getDebugLogging() ) {
