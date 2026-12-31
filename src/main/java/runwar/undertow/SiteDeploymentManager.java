@@ -163,7 +163,10 @@ public class SiteDeploymentManager {
             } else {
                 // For first deployment, create initial resource manager and deploy
                 if (deployments.size() == 0) {
-                    ResourceManager hostResourceManager = new HostResourceManager(resourceManager);
+                    HostResourceManager hostResourceManager = new HostResourceManager(resourceManager);
+                    // This site's resource manager is also the fallback, but it still needs to be
+                    // registered under its own deploy key so requests for this site resolve to its web root
+                    hostResourceManager.addResourceManager(deploymentKey, resourceManager);
                     servletBuilder.setResourceManager(hostResourceManager);
                     DeploymentManager manager = defaultContainer().addDeployment(servletBuilder);
                     manager.deploy();
